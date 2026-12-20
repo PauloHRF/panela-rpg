@@ -50,9 +50,12 @@
   .card h3 { font-size:1.05rem; margin-bottom:.35rem; }
   .card p { color:var(--muted); font-size:.9rem; }
   .tag { display:inline-block; font-size:.75rem; font-weight:600; color:var(--fire); text-transform:uppercase; letter-spacing:.05em; margin-bottom:.35rem; }
-  .done { color:var(--muted); }
 
-  .sub { color:var(--muted); font-style:italic; margin:-1rem 0 2rem; }
+  .sub { color:var(--muted); font-style:italic; margin:0 0 1.5rem; }
+  .tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .tabs button { font:inherit; font-size:.9rem; cursor:pointer; padding:.5rem 1.1rem; border-radius:999px; border:1px solid var(--line); background:none; color:var(--muted); }
+  .tabs button:hover { color:var(--text); border-color:var(--fire); }
+  .tabs button[aria-selected="true"] { background:var(--fire); border-color:var(--fire); color:#1a0f08; font-weight:600; }
   .pc-grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
   .pc { --c:var(--gold); display:flex; gap:1rem; background:var(--card); border:1px solid var(--c); border-radius:12px; padding:1rem; }
   .pc img { width:120px; height:146px; object-fit:cover; border-radius:8px; border:1px solid var(--c); flex-shrink:0; }
@@ -129,18 +132,25 @@
     </a>
     <a class="card" href="https://www.youtube.com/playlist?list=PLCveurYNsEa0" target="_blank" rel="noopener">
       <img src="img/playlists/cthulhu.jpg" alt="" loading="lazy" style="filter:grayscale(1)">
-      <div><span class="tag done">Call of Cthulhu · Finalizada</span><h3>Vídeo Lar Brasileira</h3><p>Nossa campanha de horror cósmico, completa do início ao fim.</p></div>
+      <div><span class="tag">Call of Cthulhu · Finalizada</span><h3>Vídeo Lar Brasileira</h3><p>Nossa campanha de horror cósmico, completa do início ao fim.</p></div>
     </a>
   </div>
 </section>
 
 <section id="personagens">
-  <h2>O Elenco · Descida para Avernus</h2>
-  <p class="sub">Cinco destinos cruzados. Muitos segredos. Nenhuma garantia de volta.</p>
+  <h2>Personagens</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="elenco-avernus">Descida para Avernus</button>
+    <button role="tab" aria-selected="false" aria-controls="elenco-dd">Dragon Delves</button>
+    <button role="tab" aria-selected="false" aria-controls="elenco-cm">The Crooked Moon</button>
+    <button role="tab" aria-selected="false" aria-controls="elenco-cthulhu">Vídeo Lar Brasileira</button>
+  </div>
+  <div class="panel" id="elenco-avernus" role="tabpanel">
+  <p class="sub">D&amp;D 5.5 · Forgotten Realms · Mestre Sorin</p>
   <div class="pc-grid">
     <article class="pc" style="--c:#c77dff">
       <img src="img/personagens/agatha.jpg" alt="Agatha Kurtz" loading="lazy">
-      <div><h3>Agatha Kurtz</h3><small>Humana · Barda</small>
+      <div><h3>Agatha Kurtz</h3><small>Humana · Barda · Colégio do Valor</small>
         <q>A herdeira de uma casa em ruínas.</q>
         <p>Última esperança da decadente Casa Kurtz, Agatha tem lábia afiada, charme de sobra e uma ambição grande demais para caber em um sobrenome. Em Baldur's Gate, toda conversa é uma oportunidade.</p></div>
     </article>
@@ -148,94 +158,100 @@
       <img src="img/personagens/laura.jpg" alt="Laura" loading="lazy">
       <div><h3>Laura</h3><small>Anã · Maga · Necromante</small>
         <q>Conhece os mortos melhor que os vivos.</q>
-        <p>Escrivã do cemitério de Cliffside, vinda das minas de Nashkel. Calma, metódica e curiosa demais sobre o que existe depois da vida — e sobre o que ainda pode ser aprendido com os que já partiram.</p></div>
+        <p>Escrivã do cemitério de Cliffside, vinda das minas de Nashkel. Calma, metódica e curiosa demais sobre o que existe depois da vida e sobre o que ainda pode ser aprendido com os que já partiram.</p></div>
     </article>
     <article class="pc" style="--c:#e0a83a">
       <img src="img/personagens/dario.jpg" alt="Dario" loading="lazy">
-      <div><h3>Dario</h3><small>Elfo · Paladino</small>
+      <div><h3>Dario</h3><small>Elfo · Paladino · Juramento dos Nobres Gênios</small>
         <q>O capitão que sobreviveu.</q>
-        <p>Sobrevivente de um naufrágio e do deserto de Calim, Dario carrega juramentos pesados e a lembrança de quem não voltou. Ainda de pé, ainda lutando — mesmo quando a justiça parece ter pouco a ver com a lei.</p></div>
+        <p>Sobrevivente de um naufrágio e do deserto de Calim, Dario carrega juramentos pesados e a lembrança de quem não voltou. Ainda de pé, ainda lutando, mesmo quando a justiça parece ter pouco a ver com a lei.</p></div>
     </article>
     <article class="pc" style="--c:#6b9bff">
       <img src="img/personagens/runa.jpg" alt="Runa" loading="lazy">
-      <div><h3>Runa</h3><small>Tiefling · Clériga Arcana de Mystra</small>
+      <div><h3>Runa</h3><small>Tiefling · Clériga de Mystra · Domínio Arcano</small>
         <q>Siga o fio.</q>
         <p>Nativa de Elturel, estava em Baldur's Gate em missão quando sua cidade desapareceu. Sem respostas, sem retorno e com a Trama sussurrando em seu ouvido, ela procura o que foi levado.</p>
         <span class="badge">Recém-chegada</span></div>
     </article>
     <article class="pc out" style="--c:#8a9a85">
       <img src="img/personagens/vespera.jpg" alt="Véspera" loading="lazy">
-      <div><h3>Véspera</h3><small>Humana · Druida</small>
+      <div><h3>Véspera</h3><small>Humana · Druida · Círculo da Lua</small>
         <q>A voz de Cloakwood.</q>
-        <p>Veio da floresta de Cloakwood com a natureza como bússola. Dividiu com o grupo masmorras e noites difíceis — até que a estrada a levou para longe. Deixou o grupo, mas a história dela não terminou.</p>
+        <p>Veio da floresta de Cloakwood com a natureza como bússola. Dividiu com o grupo masmorras e noites difíceis, até que a estrada a levou para longe. Deixou o grupo, mas a história dela não terminou.</p>
         <span class="badge">Deixou o grupo</span></div>
     </article>
   </div>
 
-  <h2 style="margin-top:4rem">O Elenco · Dragon Delves (em Phantyr)</h2>
-  <p class="sub">D&amp;D 5.5 · Campanha em andamento.</p>
+  </div>
+  <div class="panel" id="elenco-dd" role="tabpanel" hidden>
+  <p class="sub">D&amp;D 5.5 · Phantyr</p>
   <div class="pc-grid">
     <article class="pc" style="--c:#3fc1c9">
       <img src="img/personagens/dd-clove.jpg" alt="Clove" loading="lazy">
-      <div><h3>Clove</h3><small>Plasmoide · Clériga</small>
+      <div><h3>Clove</h3><small>Plasmoide · Clériga · Domínio da Divina Convergência</small>
         <q>Não se preocupe, eu já entendi como as coisas funcionam por aqui!</q>
         <p>Vinda diretamente do Mar Astral, Clove caiu no mundo de Phantyr por puro acidente. Curiosa por natureza, não demorou muito para que ela começasse a absorver os costumes e a cultura local. Para interagir melhor, ela moldou seu próprio corpo à imagem da primeira pessoa que capturou sua atenção, passando a imitar seus trejeitos e treinar sua nova forma física. Embora hoje viva sob uma identidade emprestada e fascinada pelos prazeres desse mundo, sua verdadeira jornada em Phantyr será descobrir quem ela realmente é.</p></div>
     </article>
     <article class="pc" style="--c:#7fc4ff">
       <img src="img/personagens/dd-sam.jpg" alt="Dr. Sam" loading="lazy">
       <div><h3>Dr. Sam</h3><small>Humano · Domador (Tamer)</small>
+        <q>Temos que pegar!</q>
         <p>Samuel Carvalho é um cientista e entusiasta das criaturas. Ele desenvolveu um método de armazenar criaturas em pequenos receptáculos e agora viaja os lugares em busca de seres diferentes. Boatos dizem que uma equipe do mal tem perseguido ele e tenta roubar suas ideias, mas Sam diz que isso não é verdade.</p></div>
     </article>
     <article class="pc" style="--c:#d98c3a">
       <img src="img/personagens/dd-bronzelio.jpg" alt="Bronzélio" loading="lazy">
-      <div><h3>Bronzélio</h3><small>Draconato · Guerreiro</small>
+      <div><h3>Bronzélio</h3><small>Draconato · Guerreiro · Arquétipo do Arauto das Armas</small>
+        <q>DRAGÃÃÃOOOO!!!!</q>
         <p>O irmão do meio de cinco draconatos metálicos: Bronzélio, Ouroluz, Latonito, Cobrelume e Prataliz. Cada irmão escolheu um dever nobre para com o mundo, e para Bronzélio o caminho era o maior de todos: ser um Herói. Uma vila indefesa atacada por orcs? Uma floresta negra assombrada por bruxas? Um reino em chamas vítima de um dragão? Para ele, tudo não passa de tarefas para um Herói. O mundo precisa de Heróis. O mundo precisa de Bronzélio.</p></div>
     </article>
     <article class="pc" style="--c:#e0a83a">
       <img src="img/personagens/dd-zahir.jpg" alt="Zahir ibn Sahar" loading="lazy">
-      <div><h3>Zahir ibn Sahar</h3><small>Humano · Bruxo (Warlock)</small>
+      <div><h3>Zahir ibn Sahar</h3><small>Humano · Bruxo (Warlock) · Dragão Rúnico</small>
         <q>O deserto ensina duas coisas: sobreviver... e nunca se curvar.</q>
         <p>Recém-ingressado na Guarda da Areia de Artov'A, Zahir vem sofrendo com "pesadelos" nos quais ouve conselhos de um Dragão Antigo.</p></div>
     </article>
     <article class="pc" style="--c:#c4513f">
       <img src="img/personagens/dd-aaron.jpg" alt="Aaron" loading="lazy">
-      <div><h3>Aaron</h3><small>Humano · Witcher</small>
+      <div><h3>Aaron</h3><small>Humano · Witcher · Escola do Grifo</small>
         <q>A estrada não acaba — só muda de nome.</q></div>
     </article>
   </div>
 
-  <h2 style="margin-top:4rem">O Elenco · The Crooked Moon</h2>
-  <p class="sub">D&amp;D 5.5 · Druskenvald, terra de noite e morte.</p>
+  </div>
+  <div class="panel" id="elenco-cm" role="tabpanel" hidden>
+  <p class="sub">D&amp;D 5.5 · Druskenvald</p>
   <div class="pc-grid">
     <article class="pc" style="--c:#c9a24a">
       <img src="img/personagens/cm-wilson.jpg" alt="Wilson" loading="lazy">
-      <div><h3>Wilson</h3><small>Harvestborn · Clérigo</small>
+      <div><h3>Wilson</h3><small>Harvestborn · Clérigo · Domínio da Colheita</small>
         <p>A foice e a corda nunca o abandonam. Ele caça os corvos para proteger sua colheita.</p></div>
     </article>
     <article class="pc" style="--c:#f0a6b5">
       <img src="img/personagens/cm-fofolete.jpg" alt="Fofolete" loading="lazy">
-      <div><h3>Fofolete</h3><small>Pedro Stella · Barda dos Assobios</small>
-        <p>Fofolete é natural de Druskenvald. Ela busca uma criatura ou entidade poderosa para ajudá-la com seu problema.</p></div>
+      <div><h3>Fofolete</h3><small>Threadborn · Barda · Colégio dos Assobios</small>
+        <p>Fofolete é natural da cidade de Sheidrost. Está em busca de Mr. Ernandes, o maior estilista de Phantyr, seu criador.</p></div>
     </article>
-    <article class="pc" style="--c:#6fa8dc">
+    <article class="pc out" style="--c:#6fa8dc">
       <img src="img/personagens/cm-cordeiro.jpg" alt="Cordeiro" loading="lazy">
-      <div><h3>Cordeiro</h3><small>Curseborn · Bárbaro do Caminho do Experimento</small>
-        <q>Tô caçando os 3 porquinhos e a Chapeuzinho Vermelho. Auuuuuu!</q></div>
+      <div><h3>Cordeiro</h3><small>Curseborn · Bárbaro · Caminho do Experimento</small>
+        <q>Tô caçando os 3 porquinhos e a Chapeuzinho Vermelho. Auuuuuu!</q>
+        <span class="badge">Desaparecido</span></div>
     </article>
     <article class="pc" style="--c:#8bc34a">
       <img src="img/personagens/cm-ipe.jpg" alt="Ipê" loading="lazy">
-      <div><h3>Ipê</h3><small>Gnarlborn · Bruxo (Warlock)</small>
+      <div><h3>Ipê</h3><small>Gnarlborn · Bruxo (Warlock) · Rei Cornífero</small>
         <p>Sua busca e suas raízes o levam para uma terra de noite e morte.</p></div>
     </article>
     <article class="pc" style="--c:#d9443a">
       <img src="img/personagens/cm-cruz.jpg" alt="Cruz" loading="lazy">
-      <div><h3>Cruz</h3><small>Caveira do Rock Born · Guerreiro</small>
+      <div><h3>Cruz</h3><small>Relicborn · Guerreiro · Arquétipo Guardião da Tumba</small>
         <p>Um herói caído se levanta para uma última missão.</p></div>
     </article>
   </div>
 
-  <h2 style="margin-top:4rem">O Elenco · Vídeo Lar Brasileira</h2>
-  <p class="sub">Call of Cthulhu · Campanha finalizada.</p>
+  </div>
+  <div class="panel" id="elenco-cthulhu" role="tabpanel" hidden>
+  <p class="sub">Call of Cthulhu · Nova Castilho (SP), 1983</p>
   <div class="pc-grid">
     <article class="pc" style="--c:#b8a07a">
       <img src="img/personagens/cthulhu-1.jpg" alt="Dr. Eugênio Bastos" loading="lazy">
@@ -253,6 +269,7 @@
       <img src="img/personagens/cthulhu-4.jpg" alt="Breno Coutinho" loading="lazy">
       <div><h3>Breno Coutinho</h3><small>Repórter</small></div>
     </article>
+  </div>
   </div>
 </section>
 
@@ -276,5 +293,11 @@
   <p>© Panela RPG · YouTube, Instagram e TikTok</p>
 </footer>
 
+<script>
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.getAttribute('aria-controls'));
+  });
+</script>
 </body>
 </html>
