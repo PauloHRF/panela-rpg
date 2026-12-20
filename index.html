@@ -52,6 +52,18 @@
   .tag { display:inline-block; font-size:.75rem; font-weight:600; color:var(--fire); text-transform:uppercase; letter-spacing:.05em; margin-bottom:.35rem; }
   .done { color:var(--muted); }
 
+  .sub { color:var(--muted); font-style:italic; margin:-1rem 0 2rem; }
+  .pc-grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  .pc { --c:var(--gold); display:flex; gap:1rem; background:var(--card); border:1px solid var(--c); border-radius:12px; padding:1rem; }
+  .pc img { width:120px; height:146px; object-fit:cover; border-radius:8px; border:1px solid var(--c); flex-shrink:0; }
+  .pc h3 { font-size:1.3rem; }
+  .pc small { display:block; color:var(--c); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.5rem; }
+  .pc q { display:block; color:var(--gold); font-style:italic; margin-bottom:.4rem; }
+  .pc p { color:var(--muted); font-size:.9rem; }
+  .pc .badge { display:inline-block; margin-top:.6rem; padding:.15rem .6rem; border-radius:999px; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--c); color:var(--c); }
+  .pc.out { opacity:.7; } .pc.out img { filter:grayscale(.6); }
+  @media (max-width:420px) { .pc { flex-direction:column; } .pc img { width:100%; height:auto; aspect-ratio:450/546; } }
+
   .cast { display:grid; gap:2rem; grid-template-columns:1fr 1fr; align-items:center; }
   .cast p { color:var(--muted); margin-bottom:1.5rem; }
   @media (max-width:760px) { .cast { grid-template-columns:1fr; } nav a:not(.brand):not(.btn) { display:none; } }
@@ -65,6 +77,7 @@
   <a class="brand" href="#"><img src="https://yt3.googleusercontent.com/nIaFv3FPvFB_J5H5rwoSEiQq4i6p9ra2SBnQNxAKJZAbwBsyOxN1OC2fp5CQI3f6HbtSe8Q8iQ=s88-c-k-c0x00ffffff-no-rj" alt="">Panela RPG</a>
   <a href="#ultimo">Último episódio</a>
   <a href="#campanhas">Campanhas</a>
+  <a href="#personagens">Personagens</a>
   <a href="#panelacast">PanelaCast</a>
 </nav>
 
@@ -88,25 +101,64 @@
   <h2>Campanhas</h2>
   <div class="grid">
     <a class="card" href="https://www.youtube.com/playlist?list=PLdo0WbTEZTzw" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/_8ISBAYubdI/hqdefault.jpg" alt="" loading="lazy">
+      <img src="img/playlists/avernus.jpg" alt="" loading="lazy">
       <div><span class="tag">D&amp;D 5.5 · Em andamento</span><h3>Descida para Avernus</h3><p>Uma viagem só de ida pro inferno. Bom, talvez de ida e volta.</p></div>
     </a>
     <a class="card" href="https://www.youtube.com/playlist?list=PLW3du3LtNYCg" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/d5Ay5_8wNV4/hqdefault.jpg" alt="" loading="lazy">
+      <img src="img/playlists/dragon-delves.jpg" alt="" loading="lazy">
       <div><span class="tag">D&amp;D 5.5 · Em andamento</span><h3>Dragon Delves (em Phantyr)</h3><p>Masmorras, cultos e dragões no mundo de Phantyr.</p></div>
     </a>
     <a class="card" href="https://www.youtube.com/playlist?list=PLR-DlTzhTkTk" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/JLXRTxb-bqw/hqdefault.jpg" alt="" loading="lazy">
+      <img src="img/playlists/ascensao-draconica.jpg" alt="" loading="lazy">
       <div><span class="tag">D&amp;D 5.5 · Em andamento</span><h3>A Ascensão Dracônica</h3><p>Dragões púrpuras e encontros que ninguém pediu.</p></div>
     </a>
     <a class="card" href="https://www.youtube.com/playlist?list=PLEBD1dpYhmF0" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/2PDfhDJYbyQ/hqdefault.jpg" alt="" loading="lazy">
+      <img src="img/playlists/crooked-moon.jpg" alt="" loading="lazy">
       <div><span class="tag">D&amp;D 5.5 · Em andamento</span><h3>The Crooked Moon</h3><p>A Casa Torta, Vessla Browntooth e muito horror folclórico.</p></div>
     </a>
     <a class="card" href="https://www.youtube.com/playlist?list=PLCveurYNsEa0" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/LFiGxwH0BDQ/hqdefault.jpg" alt="" loading="lazy" style="filter:grayscale(1)">
+      <img src="img/playlists/cthulhu.jpg" alt="" loading="lazy" style="filter:grayscale(1)">
       <div><span class="tag done">Call of Cthulhu · Finalizada</span><h3>Vídeo Lar Brasileira</h3><p>Nossa campanha de horror cósmico, completa do início ao fim.</p></div>
     </a>
+  </div>
+</section>
+
+<section id="personagens">
+  <h2>O Elenco · Descida para Avernus</h2>
+  <p class="sub">Cinco destinos cruzados. Muitos segredos. Nenhuma garantia de volta.</p>
+  <div class="pc-grid">
+    <article class="pc" style="--c:#c77dff">
+      <img src="img/personagens/agatha.jpg" alt="Agatha Kurtz" loading="lazy">
+      <div><h3>Agatha Kurtz</h3><small>Humana · Barda</small>
+        <q>A herdeira de uma casa em ruínas.</q>
+        <p>Última esperança da decadente Casa Kurtz, Agatha tem lábia afiada, charme de sobra e uma ambição grande demais para caber em um sobrenome. Em Baldur's Gate, toda conversa é uma oportunidade.</p></div>
+    </article>
+    <article class="pc" style="--c:#4fd1a5">
+      <img src="img/personagens/laura.jpg" alt="Laura" loading="lazy">
+      <div><h3>Laura</h3><small>Anã · Maga · Necromante</small>
+        <q>Conhece os mortos melhor que os vivos.</q>
+        <p>Escrivã do cemitério de Cliffside, vinda das minas de Nashkel. Calma, metódica e curiosa demais sobre o que existe depois da vida — e sobre o que ainda pode ser aprendido com os que já partiram.</p></div>
+    </article>
+    <article class="pc" style="--c:#e0a83a">
+      <img src="img/personagens/dario.jpg" alt="Dario" loading="lazy">
+      <div><h3>Dario</h3><small>Elfo · Paladino</small>
+        <q>O capitão que sobreviveu.</q>
+        <p>Sobrevivente de um naufrágio e do deserto de Calim, Dario carrega juramentos pesados e a lembrança de quem não voltou. Ainda de pé, ainda lutando — mesmo quando a justiça parece ter pouco a ver com a lei.</p></div>
+    </article>
+    <article class="pc" style="--c:#6b9bff">
+      <img src="img/personagens/runa.jpg" alt="Runa" loading="lazy">
+      <div><h3>Runa</h3><small>Tiefling · Clériga Arcana de Mystra</small>
+        <q>Siga o fio.</q>
+        <p>Nativa de Elturel, estava em Baldur's Gate em missão quando sua cidade desapareceu. Sem respostas, sem retorno e com a Trama sussurrando em seu ouvido, ela procura o que foi levado.</p>
+        <span class="badge">Recém-chegada</span></div>
+    </article>
+    <article class="pc out" style="--c:#8a9a85">
+      <img src="img/personagens/vespera.jpg" alt="Véspera" loading="lazy">
+      <div><h3>Véspera</h3><small>Humana · Druida</small>
+        <q>A voz de Cloakwood.</q>
+        <p>Veio da floresta de Cloakwood com a natureza como bússola. Dividiu com o grupo masmorras e noites difíceis — até que a estrada a levou para longe. Deixou o grupo, mas a história dela não terminou.</p>
+        <span class="badge">Deixou o grupo</span></div>
+    </article>
   </div>
 </section>
 
