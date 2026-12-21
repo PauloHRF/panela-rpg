@@ -32,7 +32,7 @@
 
   .hero { position:relative; text-align:center; padding:7rem 1.25rem 6rem; overflow:hidden; isolation:isolate; }
   .hero::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.35;
-                  background:url("https://yt3.googleusercontent.com/8O4SJLXsGW9lMibKWhIGh7T3ZeP4oERbZXeTetmpK31uXoYD-DEssgTGyAgscukViByLChv9j9w=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj") center/cover; }
+                  background:url("img/hero-bg.jpg") center/cover; } /* lateral direita do banner, sem as letras */
   .hero::after { content:""; position:absolute; inset:0; z-index:-1;
                  background:radial-gradient(ellipse at 50% 100%, rgba(255,122,26,.25), transparent 60%), linear-gradient(transparent 40%, var(--bg)); }
   .hero img { width:140px; height:140px; border-radius:50%; border:3px solid var(--fire); box-shadow:0 0 40px rgba(255,122,26,.5); }
@@ -187,12 +187,12 @@
   <p class="sub">D&amp;D 5.5 · Phantyr</p>
   <div class="pc-grid">
     <article class="pc" style="--c:#c4513f">
-      <img src="img/personagens/dd-aaron.jpg" alt="Aaron" loading="lazy">
+      <img src="img/personagens/dd-aaron.webp" alt="Aaron" loading="lazy">
       <div><h3>Aaron</h3><small>Humano · Witcher · Escola do Grifo</small>
         <q>A estrada não acaba — só muda de nome.</q></div>
     </article>
     <article class="pc" style="--c:#d98c3a">
-      <img src="img/personagens/dd-bronzelio.jpg" alt="Bronzélio" loading="lazy">
+      <img src="img/personagens/dd-bronzelio.webp" alt="Bronzélio" loading="lazy">
       <div><h3>Bronzélio</h3><small>Draconato · Guerreiro · Arquétipo do Arauto das Armas</small>
         <q>DRAGÃÃÃOOOO!!!!</q>
         <p>O irmão do meio de cinco draconatos metálicos: Bronzélio, Ouroluz, Latonito, Cobrelume e Prataliz. Cada irmão escolheu um dever nobre para com o mundo, e para Bronzélio o caminho era o maior de todos: ser um Herói. Uma vila indefesa atacada por orcs? Uma floresta negra assombrada por bruxas? Um reino em chamas vítima de um dragão? Para ele, tudo não passa de tarefas para um Herói. O mundo precisa de Heróis. O mundo precisa de Bronzélio.</p></div>
@@ -210,7 +210,7 @@
         <p>Samuel Carvalho é um cientista e entusiasta das criaturas. Ele desenvolveu um método de armazenar criaturas em pequenos receptáculos e agora viaja os lugares em busca de seres diferentes. Boatos dizem que uma equipe do mal tem perseguido ele e tenta roubar suas ideias, mas Sam diz que isso não é verdade.</p></div>
     </article>
     <article class="pc" style="--c:#e0a83a">
-      <img src="img/personagens/dd-zahir.jpg" alt="Zahir ibn Sahar" loading="lazy">
+      <img src="img/personagens/dd-zahir.webp" alt="Zahir ibn Sahar" loading="lazy">
       <div><h3>Zahir ibn Sahar</h3><small>Humano · Bruxo · Dragão Rúnico</small>
         <q>O deserto ensina duas coisas: sobreviver... e nunca se curvar.</q>
         <p>Recém-ingressado na Guarda da Areia de Artov'A, Zahir vem sofrendo com "pesadelos" nos quais ouve conselhos de um Dragão Antigo.</p></div>
@@ -221,12 +221,6 @@
   <div class="panel" id="elenco-cm" role="tabpanel" hidden>
   <p class="sub">D&amp;D 5.5 · Druskenvald</p>
   <div class="pc-grid">
-    <article class="pc out" style="--c:#8f8f8f">
-      <img src="img/personagens/cm-cordeiro.jpg" alt="Cordeiro" loading="lazy">
-      <div><h3>Cordeiro</h3><small>Curseborn · Bárbaro · Caminho do Experimento</small>
-        <q>Tô caçando os 3 porquinhos e a Chapeuzinho Vermelho. Auuuuuu!</q>
-        <span class="badge">Desaparecido</span></div>
-    </article>
     <article class="pc" style="--c:#d9443a">
       <img src="img/personagens/cm-cruz.jpg" alt="Cruz" loading="lazy">
       <div><h3>Cruz</h3><small>Relicborn · Guerreiro · Arquétipo Guardião da Tumba</small>
@@ -246,6 +240,12 @@
       <img src="img/personagens/cm-wilson.jpg" alt="Wilson" loading="lazy">
       <div><h3>Wilson</h3><small>Harvestborn · Clérigo · Domínio da Colheita</small>
         <p>A foice e a corda nunca o abandonam. Ele caça os corvos para proteger sua colheita.</p></div>
+    </article>
+    <article class="pc out" style="--c:#8f8f8f">
+      <img src="img/personagens/cm-cordeiro.jpg" alt="Cordeiro" loading="lazy">
+      <div><h3>Cordeiro</h3><small>Curseborn · Bárbaro · Caminho do Experimento</small>
+        <q>Tô caçando os 3 porquinhos e a Chapeuzinho Vermelho. Auuuuuu!</q>
+        <span class="badge">Desaparecido</span></div>
     </article>
   </div>
 
